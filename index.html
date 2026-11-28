@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:,">
+<title>WRITE PERMISSION — The Fare Evaders — Signal Archive</title>
+<link rel="stylesheet" href="shared/archive.css">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<nav class="sa-nav"><a href="https://zanzietattoos-bit.github.io/signal-archive/">&larr; Signal Archive</a><strong>WRITE PERMISSION</strong></nav>
+<header class="hero">
+ <div>
+  <div class="k">The Fare Evaders &middot; album one</div>
+  <h1 class="title disp">Write Permission</h1>
+  <p class="lede">Heavy 808s. Fast mouths. Small print, big teeth. Ten tracks about who gets to write your life.</p>
+  <div class="stamps"><span class="stamp">Explicit</span><span class="stamp">10 tracks</span><span class="stamp">AI-assisted</span></div>
+ </div>
+ <figure class="frame" style="margin:0"><video id="cl" src="loops/cover-loop-1080.mp4" poster="artwork/cover.jpg" muted loop playsinline autoplay preload="metadata"></video><figcaption><span>Write Permission</span><span>Fig. 1</span></figcaption></figure>
+</header>
+<div class="stage">
+ <section class="ticket" aria-label="Album player">
+  <div class="now">
+   <img id="curcover" src="artwork/cover.jpg" alt="">
+   <div><div class="cnt" id="cnt">Press a track to print it</div><div class="ptitle disp" id="ptitle">Write Permission</div><div class="tag" id="tag"></div><span class="fmt">AAC 200 kbps &middot; lossy, not lossless</span></div>
+  </div>
+  <div id="player"></div>
+ </section>
+</div>
+<section class="about" aria-labelledby="abh"><div class="box"><h2 class="disp" id="abh">About this record</h2><p id="desc"></p><p class="tiny" id="meta"></p></div></section>
+<section class="credits" aria-labelledby="crh"><h2 class="disp" id="crh">Credits</h2><div id="credits"></div></section>
+<script src="manifest.js"></script>
+<script src="shared/signal-player.js"></script>
+<script>
+(function(){
+ var M=window.ALBUM_MANIFEST, root=document.getElementById('player'), N=M.tracks.length, $=function(i){return document.getElementById(i)};
+ SignalPlayer.mount(root,M);
+ $('desc').textContent=M.description;
+ $('meta').textContent=N+' tracks \u00b7 '+SignalPlayer.fmt(M.total_duration)+' \u00b7 AAC 200 kbps (lossy), as extracted from Suno\u2019s video files';
+ var c=M.credits, ch=$('credits');
+ [[c.band+' \u2014 produced and written by Rook Anvil.'],[c.voice_and_music],[c.artwork],[c.lyrics],['Audio: '+M.audio_note],['Suno playlist (public): '+M.links.suno_playlist],['SoundCloud set (public): '+M.links.soundcloud]]
+  .forEach(function(r,i){var p=document.createElement('p');p.textContent=r[0];if(i>=3)p.className='tiny';ch.appendChild(p);});
+ var v=$('cl'); if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches){v.removeAttribute('autoplay');v.pause&&v.pause();}
+ root.addEventListener('sp:track',function(e){
+  var t=e.detail.track;
+  $('curcover').src=t.cover; $('curcover').alt='Thumbnail for '+t.title;
+  $('cnt').textContent='Track '+('0'+t.n).slice(-2)+' of '+N+' \u00b7 '+SignalPlayer.fmt(t.duration);
+  $('ptitle').textContent=t.title; $('tag').textContent=t.note;
+ });
+})();
+</script>
+</body>
+</html>
